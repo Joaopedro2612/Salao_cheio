@@ -1,0 +1,113 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Salão Cheio · Kit Comer Fora com IA</title>
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff;--fg:#1c1214;--mut:#6b5d60;--card:#f6f1f1;--bd:#e4d8da;--red:#ea1d2c;--ok:#18794e;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d0507;--fg:#f4eaec;--mut:#b5a3a7;--card:#1a0d10;--bd:#3a1d23;--ok:#4cc38a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0d0507;--fg:#f4eaec;--mut:#b5a3a7;--card:#1a0d10;--bd:#3a1d23;--ok:#4cc38a;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 "Red Hat Display",system-ui,sans-serif}
+main{max-width:980px;margin:0 auto;padding:18px 16px 40px}
+h1{margin:0;font-size:28px;font-weight:800}h1 b{color:var(--red)}h2{font-size:18px;margin:0 0 10px}h3{font-size:14px;margin:0 0 6px;color:var(--red);text-transform:uppercase;letter-spacing:.06em}
+.sub{color:var(--mut);margin:2px 0 14px}
+nav{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}nav button{border:1px solid var(--bd);background:var(--card);color:var(--fg);padding:8px 14px;border-radius:99px;font:inherit;font-weight:600;cursor:pointer}nav button.on{background:var(--red);border-color:var(--red);color:#fff}
+.g{display:grid;gap:14px}.g2{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}.g4{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.c{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:16px}
+label{display:block;font-size:13px;font-weight:600;margin:10px 0 3px}
+input,select,textarea{width:100%;padding:9px 10px;border-radius:9px;border:1px solid var(--bd);background:var(--bg);color:var(--fg);font:inherit}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chips label{display:flex;align-items:center;gap:5px;margin:0;font-weight:400;border:1px solid var(--bd);padding:6px 10px;border-radius:99px;background:var(--bg)}.chips input{width:auto}
+.btn{background:var(--red);color:#fff;border:0;border-radius:10px;padding:11px 16px;font:inherit;font-weight:800;cursor:pointer;margin-top:14px}.btn.alt{background:transparent;color:var(--fg);border:1px solid var(--bd);font-weight:600;margin:4px 4px 0 0;padding:6px 10px;font-size:13px}.btn:disabled{opacity:.6}
+.k{font-size:26px;font-weight:800;color:var(--red);line-height:1.1}.m{color:var(--mut);font-size:13px}
+.blk{border-top:1px solid var(--bd);padding:10px 0}.blk p{margin:2px 0;white-space:pre-wrap}
+.tag{display:inline-block;font-size:12px;padding:2px 8px;border-radius:99px;border:1px solid var(--bd);margin-left:6px}.ok{color:var(--ok);border-color:var(--ok)}
+.bar{height:10px;background:var(--bd);border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:var(--red)}
+table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:6px 4px;border-bottom:1px solid var(--bd);text-align:left}.sc{overflow-x:auto}
+.sl{border:2px solid var(--red);border-radius:16px;padding:20px}.sl ul{margin:0;padding-left:18px}.sl li{margin:4px 0;font-size:13.5px}
+#aviso{color:var(--red);font-size:13px;min-height:18px;margin-top:8px}
+@media print{nav,.btn{display:none}}
+</style></head><body><main>
+<h1>Salão <b>Cheio</b></h1>
+<p class="sub">Kit Comer Fora com IA para restaurantes que hoje só fazem delivery · dados fictícios, sem dados reais do iFood ou pessoais</p>
+<p class="sub"><b>Quem usa:</b> donos de restaurantes só-delivery (kit) e gestores do iFood (painel). <b>Número que prova:</b> % de restaurantes com o Comer Fora ativo no salão.</p>
+<nav><button class="on" data-t="t1">1 · Restaurante</button><button data-t="t2">2 · Painel iFood</button><button data-t="t4">3 · Diagnóstico e premissas</button></nav>
+
+<section id="t1"><div class="g g2">
+<div class="c"><h2>Dados do restaurante</h2>
+<label>Nome (fictício, sem dados pessoais)</label><input id="nome" maxlength="40" value="Cantina do Bairro">
+<label>Cozinha</label><select id="coz"><option>Italiana</option><option>Japonesa</option><option>Brasileira</option><option>Hambúrguer</option><option>Pizzaria</option><option>Vegetariana</option></select>
+<label>Bairro (São Paulo)</label><input id="bairro" maxlength="30" value="Pinheiros">
+<div class="g g2"><div><label>Lugares por turno</label><input id="lug" type="number" min="10" max="300" value="60"></div><div><label>Ticket médio por pessoa (R$)</label><input id="tic" type="number" min="15" max="400" value="70"></div></div>
+<label>Ocupação média nos horários ociosos: <span id="ocv">35</span>%</label><input id="oc" type="range" min="5" max="90" value="35">
+<label>Horários ociosos</label><div class="chips" id="tur"></div>
+<label>Objetivo</label><select id="obj"><option value="encher">Encher horários vazios</option><option value="fidelizar">Fidelizar quem já vem</option><option value="ticket">Aumentar ticket (sem desconto)</option></select>
+<label>Diferencial do restaurante (opcional, até 140 caracteres)</label><textarea id="dif" maxlength="140" rows="2">Massa fresca feita na hora e mesas na calçada.</textarea>
+<label>Premissa: captura dos lugares ociosos: <span id="capv">12</span>%</label><input id="cap" type="range" min="4" max="30" value="12">
+<button class="btn" id="go">Gerar meu kit Comer Fora</button><div id="aviso"></div><div class="m" id="iastat"></div></div>
+<div class="c" id="res"><h2>Seu kit</h2><p class="m">Preencha os dados e gere o kit. O kit cobre a jornada do Comer Fora: descoberta, reserva, chegada, consumo e retorno. Os números vêm de regras em código; a IA escreve os textos e uma validação barra qualquer valor fora das regras.</p></div>
+</div></section>
+
+<section id="t2" hidden>
+<div class="c" style="margin-bottom:14px"><h3>Métrica-norte</h3><p style="margin:0">% de restaurantes só-delivery com o Comer Fora <b>ativo no salão</b> (briefing: hoje só 20% divulgam). Prova de que funcionou: restaurantes com o kit ativado versus grupo sem kit, comparando reservas por mês. Nesta demo a ativação é um clique simulado; na prática viria do uso real do totem e das reservas.</p></div>
+<div class="g g4" id="kp"></div>
+<div class="g g2" style="margin-top:14px">
+<div class="c"><h2>Escala até a meta de 2028</h2>
+<label>% dos 300 mil restaurantes só-delivery que ativam: <span id="av">5</span>%</label><input id="a" type="range" min="1" max="30" value="5">
+<label>Visitas por usuário ao mês (premissa): <span id="vv">1,5</span></label><input id="v" type="range" min="5" max="40" value="15">
+<p class="m" id="esc" style="margin-top:12px"></p><div class="bar"><i id="pb"></i></div><p class="m" id="pt"></p></div>
+<div class="c"><h2>Restaurantes recentes</h2><div class="sc"><table id="tb"></table></div>
+<button class="btn alt" id="seed">Carregar 6 exemplos fictícios</button><p class="m" id="modo"></p></div></div></section>
+
+<section id="t4" hidden><div class="g g2"><div class="c"><h2>Diagnóstico</h2><p><b>Contexto público:</b> o iFood lançou o “iFood para Comer Fora” com desconto, cashback, 2 por 1 e reservas, e comprou ou investiu em startups de reservas e filas (Get In e Tagme).</p><p><b>Dor:</b> restaurantes têm horários de baixa ocupação. Pelo briefing (fictício), 75% dos 400 mil parceiros só fazem delivery e só 20% divulgam o Comer Fora no salão.</p><p><b>Lacuna:</b> o dono só-delivery não sabe que oferta fazer nem tem material pronto para o salão. O Salão Cheio entrega oferta, textos e conta em minutos.</p><p><b>Sinal de retorno:</b> o iFood divulgou que 63% dos clientes do Comer Fora voltaram em menos de um mês. É dado da empresa, não verificado aqui, e embasa o giftback do kit.</p><p><b>Hipótese a testar:</b> restaurantes com kit ativado geram mais reservas por mês que um grupo de controle.</p></div><div class="c"><h2>Premissas</h2><div class="sc"><table><tr><th>Premissa</th><th>Valor</th><th>Origem</th></tr><tr><td>Captura dos lugares ociosos</td><td>12% (ajustável)</td><td>própria</td></tr><tr><td>Efeito do desconto na captura</td><td>+2% por ponto</td><td>própria</td></tr><tr><td>Desconto por ocupação</td><td>&lt;35%: 20 · &lt;50%: 15 · &lt;65%: 10 · senão 0</td><td>própria</td></tr><tr><td>Pessoas por reserva</td><td>2,5</td><td>própria</td></tr><tr><td>Giftback resgatado</td><td>30%</td><td>própria</td></tr><tr><td>Visitas por usuário/mês</td><td>1,5 (ajustável)</td><td>própria</td></tr><tr><td>Restaurantes só-delivery</td><td>300 mil</td><td>briefing (fictício)</td></tr></table></div><p class="m">Todas as premissas “próprias” são hipóteses, não dados. Validação: piloto de 4 semanas com restaurantes com kit versus grupo de controle, comparando reservas por restaurante e % de ativação no salão.</p></div></div><p class="m">Fontes públicas: <a href="https://exame.com/negocios/do-delivery-ao-salao-como-o-ifood-quer-ocupar-mesas-vazias-em-restaurantes/" target="_blank" rel="noopener">Exame</a> · <a href="https://centraldovarejo.com.br/?p=45920" target="_blank" rel="noopener">Central do Varejo</a> · <a href="https://seucreditodigital.com.br/ifood-comer-fora-consumo-presencial/" target="_blank" rel="noopener">Seu Crédito Digital</a> · <a href="https://diariodorio.com/rio-de-janeiro/2026/11/12/ifood-lanca-no-rio-aplicativo-de-descontos-para-quem-prefere-comer-fora.html" target="_blank" rel="noopener">Diário do Rio</a></p></section>
+</main>
+<script>
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const T={a:['Almoço seg–qui',4],j:['Jantar seg–qui',4],t:['Tarde, todos os dias',7],d:['Domingo à noite',1]};
+const brl=n=>'R$ '+Math.round(n).toLocaleString('pt-BR'),LS='salao_kits_v1';
+let kits=[],db=null,last=null;
+$('#tur').innerHTML=Object.entries(T).map(([k,v],i)=>`<label><input type="checkbox" value="${k}" ${i<2?'checked':''}>${v[0]}</label>`).join('');
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('on',x===b));['t1','t2','t4'].forEach(t=>$('#'+t).hidden=t!==b.dataset.t)});
+$('#oc').oninput=e=>$('#ocv').textContent=e.target.value;$('#cap').oninput=e=>$('#capv').textContent=e.target.value;
+const aviso=m=>$('#aviso').textContent=m||'';
+function ler(){return{nome:$('#nome').value.trim(),coz:$('#coz').value,bairro:$('#bairro').value.trim(),lugares:+$('#lug').value||0,ticket:+$('#tic').value||0,ocup:+$('#oc').value,turnos:[...document.querySelectorAll('#tur input:checked')].map(i=>i.value),obj:$('#obj').value,dif:$('#dif').value.slice(0,140),cap:+$('#cap').value}}
+function calc(p){const tn=p.turnos.reduce((a,k)=>a+T[k][1],0),livres=p.lugares*tn*(1-p.ocup/100);
+const desc=p.obj==='ticket'?0:p.ocup<35?20:p.ocup<50?15:p.ocup<65?10:0,gift=p.obj==='fidelizar'?8:5;
+const cob=Math.round(livres*4.3*(p.cap/100)*(1+desc/50)),rec=cob*p.ticket,custo=rec*desc/100+rec*gift/100*.3;
+return{desc,gift,cob,res:Math.round(cob/2.5),rec,custo,liq:rec-custo,livres:Math.round(livres)}}
+function regras(p,c){const o=c.desc?`${c.desc}% de desconto na conta`:`${c.gift}% de giftback para voltar`,h=p.turnos.map(k=>T[k][0]).join(', ');
+return{nome_campanha:`Mesa Cheia · ${p.nome}`,oferta:`Reserve pelo iFood e ganhe ${o} nos horários: ${h}.`,cartaz:`Reserve pelo iFood e ganhe ${o}. Escaneie o QR Code.`,whatsapp:`Oi! No ${p.nome} (${p.bairro}) você reserva pelo iFood e ganha ${o}. Vamos?`,instagram:`${p.coz} no ${p.bairro}: reserve sua mesa pelo iFood e ganhe ${o}. Link na bio.`,dicas_equipe:['Avise quem pede delivery que dá para reservar a mesa pelo app.','Deixe o QR Code visível na entrada e nas mesas.','Peça avaliação no fim da refeição.'],consentimento_totem:`Quer receber seu giftback de ${c.gift}% no WhatsApp? Usamos seu telefone só para isso e você pode sair quando quiser.`}}
+async function ia(p,c){const r=await fetch('/api/kit',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({p:{nome:p.nome,coz:p.coz,bairro:p.bairro,turnos:p.turnos,obj:p.obj,dif:p.dif},c:{desc:c.desc,gift:c.gift}})});if(!r.ok)throw 0;return await r.json()}
+const lsSave=()=>{try{localStorage.setItem(LS,JSON.stringify(kits))}catch(e){}};
+let shared=false;
+function local(m){shared=false;try{kits=JSON.parse(localStorage.getItem(LS)||'[]')}catch(e){kits=[]}$('#modo').textContent=m||'Modo local: dados guardados só neste navegador.';render()}
+async function load(){try{const r=await fetch('/api/kits'),j=await r.json();if(!r.ok||!j.shared)return local();shared=true;kits=j.kits.sort((x,y)=>y.createdAt-x.createdAt);$('#modo').textContent='Dados guardados no banco compartilhado do site.';render()}catch(e){local()}}
+const initStore=()=>load();
+async function addKit(k){k.id='k'+Date.now().toString(36)+Math.random().toString(36).slice(2,5);
+if(shared){try{const r=await fetch('/api/kits',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(k)});if(r.ok){const j=await r.json();kits.unshift(j.kit);render();return j.kit}}catch(e){}local('Banco indisponível: salvando só neste navegador.')}
+kits.unshift(k);lsSave();render();return k}
+async function ativar(id){const k=kits.find(x=>x.id===id);if(!k)return;
+if(shared){try{const r=await fetch('/api/kits',{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({id})});if(r.ok){k.status='ativado';render();return}}catch(e){}}
+k.status='ativado';lsSave();render()}
+function show(k){last=k;const x=k.kit,b=(t,v)=>`<div class="blk"><div class="m">${t}</div><p>${esc(v)}</p><button class="btn alt" data-cp="${esc(v)}">Copiar</button></div>`;
+$('#res').innerHTML=`<h2>${esc(x.nome_campanha)}<span class="tag">${k.src==='ia'?'textos por IA':'modelo por regras'}</span></h2>
+<div class="g g4"><div><div class="k">${k.desc?k.desc+'%':'0%'}</div><div class="m">desconto (teto 20%)</div></div><div><div class="k">${k.gift}%</div><div class="m">giftback</div></div><div><div class="k">${k.cob}</div><div class="m">cobertos extras/mês</div></div><div><div class="k">${brl(k.liq)}</div><div class="m">receita líquida da oferta/mês</div></div></div>
+<p class="m">Estimativa: lugares ociosos × 4,3 semanas × captura. Líquido = receita extra menos desconto e giftback resgatado (30% assumido), antes de margem.</p>
+${b('Descoberta · WhatsApp',x.whatsapp)}${b('Descoberta · Instagram',x.instagram)}${b('Reserva · oferta',x.oferta)}${b('Chegada · cartaz e totem',x.cartaz)}${b('Consumo · equipe de salão',x.dicas_equipe.join('\n'))}${b('Retorno · consentimento do telefone e giftback',x.consentimento_totem)}
+<button class="btn" id="at" ${k.status==='ativado'?'disabled':''}>${k.status==='ativado'?'Ativo no salão':'Ativar no salão'}</button>`;
+document.querySelectorAll('[data-cp]').forEach(b=>b.onclick=async()=>{try{await navigator.clipboard.writeText(b.dataset.cp);b.textContent='Copiado'}catch(e){b.textContent='Selecione e copie'}});
+$('#at').onclick=async()=>{await ativar(k.id);k.status='ativado';$('#at').disabled=true;$('#at').textContent='Ativo no salão'}}
+$('#go').onclick=async()=>{const p=ler();if(!p.nome||!p.turnos.length||p.lugares<1||p.ticket<1)return aviso('Informe nome, lugares, ticket e ao menos um horário ocioso.');
+aviso();const c=calc(p),btn=$('#go');btn.disabled=true;btn.textContent='Gerando…';let kit,src='ia';
+try{kit=await ia(p,c)}catch(e){kit=regras(p,c);src='regras'}
+const k=await addKit({nome:p.nome,coz:p.coz,bairro:p.bairro,lugares:p.lugares,desc:c.desc,gift:c.gift,cob:c.cob,rec:Math.round(c.rec),liq:Math.round(c.liq),status:'gerado',src,kit,createdAt:Date.now()});
+show(k);$('#res').scrollIntoView({behavior:'smooth',block:'start'});btn.disabled=false;btn.textContent='Gerar meu kit Comer Fora';if(src==='regras')aviso('IA indisponível ou resposta fora das regras: usei o modelo por regras.')};
+$('#seed').onclick=async()=>{const S=[['Sabor da Vila','Brasileira',80,55,30,'a',1],['Tokyo Express','Japonesa',50,90,45,'j',1],['Forno Nobre','Pizzaria',70,65,25,'j',0],['Verde Mesa','Vegetariana',40,60,55,'a',1],['Burger Lab','Hambúrguer',60,48,60,'t',0],['Trattoria Lua','Italiana',55,85,38,'j',0]];
+for(const s of S){const p={nome:s[0],coz:s[1],bairro:'São Paulo',lugares:s[2],ticket:s[3],ocup:s[4],turnos:[s[5]],obj:'encher',dif:'',cap:12},c=calc(p);
+await addKit({nome:p.nome,coz:p.coz,bairro:p.bairro,lugares:p.lugares,desc:c.desc,gift:c.gift,cob:c.cob,rec:Math.round(c.rec),liq:Math.round(c.liq),status:s[6]?'ativado':'gerado',src:'regras',demo:true,kit:regras(p,c),createdAt:Date.now()})}}
+function render(){const n=kits.length,at=kits.filter(k=>k.status==='ativado').length,sum=f=>kits.reduce((a,k)=>a+(k[f]||0),0),avg=n?sum('cob')/n:150;
+$('#kp').innerHTML=[[n,'kits gerados'],[n?Math.round(at/n*100)+'%':'–','ativados no salão (métrica-norte)'],[sum('cob'),'cobertos extras/mês projetados'],[brl(sum('liq')),'receita líquida da oferta/mês']].map(x=>`<div class="c"><div class="k">${x[0]}</div><div class="m">${x[1]}</div></div>`).join('');
+const a=+$('#a').value,v=+$('#v').value/10,rest=300000*a/100,us=rest*avg/v;$('#av').textContent=a;$('#vv').textContent=v.toLocaleString('pt-BR');
+$('#esc').textContent=`${Math.round(rest).toLocaleString('pt-BR')} restaurantes × ${Math.round(avg)} cobertos/mês (média dos kits${n?'':', premissa'}) ÷ ${v.toLocaleString('pt-BR')} visitas ≈ ${Math.round(us).toLocaleString('pt-BR')} usuários ativos novos`;
+const pc=Math.min(100,us/25000);$('#pb').style.width=pc+'%';$('#pt').textContent=`${Math.round(us/25000)}% da meta de +2,5 mi usuários (2,5 → 5 mi)`;
+$('#tb').innerHTML='<tr><th>Restaurante</th><th>Oferta</th><th>Cobertos/mês</th><th>Status</th></tr>'+kits.slice(0,8).map(k=>`<tr><td>${esc(k.nome)}${k.demo?'<span class="tag">exemplo</span>':''}</td><td>${k.desc?k.desc+'% off':k.gift+'% giftback'}</td><td>${k.cob}</td><td><span class="tag ${k.status==='ativado'?'ok':''}">${esc(k.status)}</span></td></tr>`).join('')||'<tr><td colspan="4" class="m">Nenhum kit ainda.</td></tr>'}
+$('#a').oninput=$('#v').oninput=render;initStore();setInterval(()=>{if(shared)load()},20000);
+fetch('/api/kit').then(r=>r.json()).then(j=>j.ia).catch(()=>false).then(ok=>{$('#iastat').textContent=ok?'IA ativa: os textos do kit são escritos pelo Claude.':'IA indisponível neste acesso: o kit sai pelo modelo por regras.'});
+</script></body></html>
